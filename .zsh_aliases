@@ -225,6 +225,32 @@ alias uupgrade='update && upgrade' # Update and upgrade installed packages
 alias reboot='sudo reboot'         # Reboot the system
 alias shutdown='sudo shutdown now' # Shutdown the system
 
+
+# update the every package using confirmation
+upgrade_one_by_one() {
+    echo "Running apt update... \n"
+    sudo apt update
+    echo "completed apt update... \n"
+
+    echo "Do you want to update all the packages (y/n)"
+    read option
+    if [[ "$option" == "y" || "$option" == "Y" ]]; then
+        echo "start updating one by one\n"
+
+        for pkg in $(apt list --upgradable 2>/dev/null | awk -F/ 'NR>1 {print $1}'); do
+            echo "Update $pkg? (y/n)"
+            read ans
+            if [[ "$ans" == "y" || "$ans" == "Y" ]]; then
+                sudo apt install --only-upgrade "$pkg"
+            fi
+        done
+        echo "completed updating one by one\n"
+    fi
+}
+
+alias aptupdate='upgrade_one_by_one'
+# update the every package using confirmation
+
 # flamshot
 export QT_QPA_PLATFORM=xcb
 
