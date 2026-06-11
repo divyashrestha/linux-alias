@@ -1,92 +1,94 @@
 
-# some more ls aliases
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+# Some more ls aliases
+alias ll='ls -alF' # List files with details and indicators
+alias la='ls -A' # List all files except . and ..
+alias l='ls -CF' # List files in columns with indicators
 
 
-#custom alias
-alias dirs="ls -al | grep '^d'"
-alias l="ls -al"
-alias lf="ls -aFG"
-alias lm="ls -al|more"
-alias h="history"
-alias html="cd /web/apache/htdocs/devdaily/html"
-alias logs="cd /web/apache/htdocs/devdaily/logs"
-alias qp="ps auxwww|more"
-alias nu="who|wc -l"
-# GIT
-alias gpom="git push origin master"
-alias gs="git status"
-alias gb="git branch"
-alias gco="git checkout"
-#docker
+# Custom aliases
+alias dirs="ls -al | grep '^d'" # List only directories
+alias l="ls -al" # List files with detailed information
+alias lf="ls -aFG" # List all files with color and indicators
+alias lm="ls -al|more" # Page through a directory listing
+alias h="history" # Show command history
+alias html="cd /web/apache/htdocs/devdaily/html" # Go to the HTML workspace
+alias logs="cd /web/apache/htdocs/devdaily/logs" # Go to the logs workspace
+alias qp="ps auxwww|more" # Show process information one screen at a time
+alias nu="who|wc -l" # Count logged-in users
+# Git shortcuts
+alias gpom="git push origin master" # Push the current branch to origin/master
+alias gs="git status" # Show the repository status
+alias gb="git branch" # List local branches
+alias gco="git checkout" # Switch branches or check out files
+# Docker shortcuts
+# Run docker compose with the provided arguments for a one-off container command.
 function dcr-fn {
 docker compose run $@
 }
+# Forward docker compose commands through a helper function.
 function dc-fn {
         docker compose $*
 }
-alias dc=dc-fn
-alias dcud="docker compose up"
-alias dcu="docker compose up -d"
-alias dcd="docker compose down"
-alias dcr=dcr-fn
-alias dcrs="docker compose restart"
-alias dim="docker images"
-alias dps="docker ps"
-alias dpsa="docker ps -a"
-alias dsp="docker system prune --all"
-alias dcrd="docker compose run --rm app bash"
-alias dcrt="docker compose run --rm -e 'RAILS_ENV=test' app bash"
+alias dc=dc-fn # Use the Docker Compose helper alias
+alias dcud="docker compose up" # Start Docker Compose services
+alias dcu="docker compose up -d" # Start Docker Compose services in the background
+alias dcd="docker compose down" # Stop and remove Docker Compose services
+alias dcr=dcr-fn # Run a one-off Docker Compose command
+alias dcrs="docker compose restart" # Restart Docker Compose services
+alias dim="docker images" # List Docker images
+alias dps="docker ps" # List running containers
+alias dpsa="docker ps -a" # List all containers
+alias dsp="docker system prune --all" # Remove unused Docker data
+alias dcrd="docker compose run --rm app bash" # Open a shell in the app container
+alias dcrt="docker compose run --rm -e 'RAILS_ENV=test' app bash" # Open a test shell in the app container
 # make current user owner
-alias mcuo="sudo chown -R $USER ."
+alias mcuo="sudo chown -R $USER ." # Make the current user the owner of the current directory
 
 
-# for office
-alias working="cd ~/Desktop/namespace/working/"
-alias oxmart="cd ~/Desktop/namespace/working/oxmart"
-alias calcu-app="cd ~/Desktop/namespace/working/calcu_web-app"
-alias calcu-api="cd ~/Desktop/namespace/working/calcu_web-api"
-alias affiliateman="cd ~/Desktop/namespace/working/affiliateman"
-alias oriai-relatedly="cd ~/Desktop/namespace/working/oriai_relatedly"
-alias nft-app="cd ~/Desktop/namespace/working/nft-app"
-alias riverexpress-web="cd ~/Desktop/namespace/working/riverexpress_admin-web"
-alias riverexpress-api="cd ~/Desktop/namespace/working/riverexpress-api"
-alias techbrain-app="cd ~/Desktop/namespace/working/techbrain-app"
-alias worldtimes="cd ~/Desktop/namespace/working/worldtimes"
-alias klotho="cd ~/Desktop/namespace/working/klotho"
-alias gh="/usr/bin/gh"
+# Office workspace shortcuts
+alias working="cd ~/Desktop/namespace/working/" # Go to the main work directory
+alias oxmart="cd ~/Desktop/namespace/working/oxmart" # Go to the oxmart project
+alias calcu-app="cd ~/Desktop/namespace/working/calcu_web-app" # Go to the calcu web app project
+alias calcu-api="cd ~/Desktop/namespace/working/calcu_web-api" # Go to the calcu API project
+alias affiliateman="cd ~/Desktop/namespace/working/affiliateman" # Go to the affiliateman project
+alias oriai-relatedly="cd ~/Desktop/namespace/working/oriai_relatedly" # Go to the oriai relatedly project
+alias nft-app="cd ~/Desktop/namespace/working/nft-app" # Go to the nft app project
+alias riverexpress-web="cd ~/Desktop/namespace/working/riverexpress_admin-web" # Go to the riverexpress web project
+alias riverexpress-api="cd ~/Desktop/namespace/working/riverexpress-api" # Go to the riverexpress API project
+alias techbrain-app="cd ~/Desktop/namespace/working/techbrain-app" # Go to the techbrain app project
+alias worldtimes="cd ~/Desktop/namespace/working/worldtimes" # Go to the worldtimes project
+alias klotho="cd ~/Desktop/namespace/working/klotho" # Go to the klotho project
+alias gh="/usr/bin/gh" # Run the GitHub CLI
 
-# rails-dev shortcut
-alias rails-clear="rails tmp:clear log:clear jobs:clear"
-alias rails-clobber="rails javascript:clobber css:clobber assets:clobber"
-alias rails-clear-all="rails-clobber && rails-clear"
-alias rubocop="bundle exec rubocop"
-alias rspec-d="rails db:create RAILS_ENV=test && bundle exec rspec"
-alias rspec="bundle exec rspec"
-alias rspec-p="rake parallel:setup parallel:spec parallel:drop"
-alias rails-annotate="bundle exec annotate --models"
-alias rails-reannotate="rails-annotate -d && rails-annotate"
-alias rails-test="bundle exec rspec && rails-clear"
-alias rails-check="bundle exec rake lint && rails-test"
-alias rails-prepare="rails-check && rails-annotate"
-alias rails-start="overmind start -f Procfile.dev"
-alias rails-stop="rm -f ./.overmind.sock"
-alias rails-restart="rails-stop && rails-start"
-alias rails-connect="overmind connect"
-alias open-coverage="microsoft-edge coverage/index.html"
+# Rails development shortcuts
+alias rails-clear="rails tmp:clear log:clear jobs:clear" # Clear Rails temp, log, and job data
+alias rails-clobber="rails javascript:clobber css:clobber assets:clobber" # Clear compiled Rails assets
+alias rails-clear-all="rails-clobber && rails-clear" # Clear all Rails-generated artifacts
+alias rubocop="bundle exec rubocop" # Run RuboCop for the project
+alias rspec-d="rails db:create RAILS_ENV=test && bundle exec rspec" # Run RSpec with a test database
+alias rspec="bundle exec rspec" # Run the test suite
+alias rspec-p="rake parallel:setup parallel:spec parallel:drop" # Run specs in parallel
+alias rails-annotate="bundle exec annotate --models" # Annotate Rails models
+alias rails-reannotate="rails-annotate -d && rails-annotate" # Re-annotate models after updates
+alias rails-test="bundle exec rspec && rails-clear" # Run tests and clear temporary data
+alias rails-check="bundle exec rake lint && rails-test" # Run linting and tests
+alias rails-prepare="rails-check && rails-annotate" # Prepare the app for development work
+alias rails-start="overmind start -f Procfile.dev" # Start the Rails development processes
+alias rails-stop="rm -f ./.overmind.sock" # Stop the Overmind socket
+alias rails-restart="rails-stop && rails-start" # Restart the Rails dev processes
+alias rails-connect="overmind connect" # Connect to the Overmind process tree
+alias open-coverage="microsoft-edge coverage/index.html" # Open the coverage report in a browser
 
 # for personal
-alias petshop="cd ~/Desktop/personal/github/rajdhani-petshop/"
-alias codemantra="cd ~/Desktop/personal/github/codemantras/"
+alias petshop="cd ~/Desktop/personal/github/rajdhani-petshop/" # Go to the petshop project
+alias codemantra="cd ~/Desktop/personal/github/codemantras/" # Go to the codemantra project
 
-alias restart="shutdown -r"
+alias restart="shutdown -r" # Restart the machine
 
-alias lampp="sudo /opt/lampp/lampp"
+alias lampp="sudo /opt/lampp/lampp" # Start the XAMPP control panel
 
-alias ml-server="uvicorn app.main:app --reload"
-alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
+alias ml-server="uvicorn app.main:app --reload" # Start the machine learning API server
+alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail' # Run Laravel Sail if available
 
 # Your place for hosting Git repos. I use this for private repos.
 export GIT_HOSTING='git@git.domain.com'
@@ -106,150 +108,176 @@ export EDITOR="code --wait"
 export PATH="$HOME/.rbenv/bin:$PATH"
 
 # form bash-it
-alias g='git' # git
-alias gp='git push' # push
-alias gl='git pull' # pull
-alias coi='composer install'
-alias c='clear'
+alias g='git' # Short alias for git
+alias gp='git push' # Push changes to the remote
+alias gl='git pull' # Pull the latest changes
+alias coi='composer install' # Install Composer dependencies
+alias c='clear' # Clear the terminal screen
 # Language aliases
-alias rb='ruby'
-alias py='python'
-alias ipy='ipython'
+alias rb='ruby' # Run Ruby
+alias py='python' # Run Python
+alias ipy='ipython' # Start IPython
 
 alias ..='cd ..'         # Go up one directory
 alias cd..='cd ..'       # Common misspelling for going up one directory
 alias ...='cd ../..'     # Go up two directories
 alias ....='cd ../../..' # Go up three directories
-alias -- -='cd -'        # Go back
+alias -- -='cd -'        # Go back to the previous directory
 # heroku
-alias h='heroku'
+alias h='heroku' # Run the Heroku CLI
 # Rails Commands
-alias r='rails'
-alias rg='rails g'
-alias rs='rails s'
-alias rsb='rs -b 0.0.0.0'
-alias rjobs='r jobs:work'
-alias rc='rails c'
-alias rn='rails new'
-alias rb='rails dbconsole'
-alias rp='rails plugin'
-alias ra='rails application'
-alias rd='rails destroy'
-alias dbm='rake db:migrate'
+alias r='rails' # Run the Rails command
+alias rg='rails g' # Generate Rails files
+alias rs='rails s' # Start the Rails server
+alias rsb='rs -b 0.0.0.0' # Start the Rails server on all interfaces
+alias rjobs='r jobs:work' # Run the Rails job worker
+alias rc='rails c' # Open the Rails console
+alias rn='rails new' # Create a new Rails application
+alias rb='rails dbconsole' # Open the Rails database console
+alias rp='rails plugin' # Manage Rails plugins
+alias ra='rails application' # Generate a new Rails application
+alias rd='rails destroy' # Destroy generated Rails files
+alias dbm='rake db:migrate' # Run database migrations
 
 # Aliases
-alias ya='yarn'
-alias yai='yarn init'
-alias yaa='yarn add'
-alias yaga='yarn global add'
-alias yaad='yarn add --dev'
-alias yau='yarn upgrade'
-alias yarm='yarn remove'
-alias yagrm='yarn global remove'
-alias yaod='yarn outdated'
-alias yapa='yarn pack'
-alias yap='yarn publish'
-alias yasu='yarn self-update'
-alias yaru='yarn run'
-alias yat='yarn test'
-alias yas='yarn serve'
-alias yacc='yarn cache clean'
-alias yack='yarn check'
-alias yals='yarn list'
-alias yain='yarn info'
-alias yali='yarn licenses ls'
-alias yaloi='yarn login'
-alias yaloo='yarn logout'
+alias ya='yarn' # Run the Yarn package manager
+alias yai='yarn init' # Initialize a new Yarn project
+alias yaa='yarn add' # Add a package dependency
+alias yaga='yarn global add' # Install a global Yarn package
+alias yaad='yarn add --dev' # Add a development dependency
+alias yau='yarn upgrade' # Upgrade dependencies
+alias yarm='yarn remove' # Remove a package
+alias yagrm='yarn global remove' # Remove a global Yarn package
+alias yaod='yarn outdated' # Check outdated packages
+alias yapa='yarn pack' # Create a package tarball
+alias yap='yarn publish' # Publish a package to npm
+alias yasu='yarn self-update' # Update Yarn itself
+alias yaru='yarn run' # Run a package script
+alias yat='yarn test' # Run the test script
+alias yas='yarn serve' # Run the serve script
+alias yacc='yarn cache clean' # Clear the Yarn cache
+alias yack='yarn check' # Verify dependency consistency
+alias yals='yarn list' # List installed packages
+alias yain='yarn info' # Show package information
+alias yali='yarn licenses ls' # List package licenses
+alias yaloi='yarn login' # Log in to Yarn/npm
+alias yaloo='yarn logout' # Log out of Yarn/npm
 
 # mysq with php myamin
-alias phpmyadmin-start='docker stop phpmyadmin && docker rm phpmyadmin && docker run -d --name phpmyadmin -e PMA_HOST=172.17.0.1 -p 8081:80 phpmyadmin'
+alias phpmyadmin-start='docker stop phpmyadmin && docker rm phpmyadmin && docker run -d --name phpmyadmin -e PMA_HOST=172.17.0.1 -p 8081:80 phpmyadmin' # Start the phpMyAdmin container
 
 # laravel started ====================================================================
 
-alias a:='php artisan'
+alias a:='php artisan' # Run Laravel Artisan commands
 
 # cache
-alias a:cacheclear='php artisan cache:clear'
+alias a:cacheclear='php artisan cache:clear' # Clear the Laravel cache
 
 # command
-alias a:command='php artisan command:make'
+alias a:command='php artisan command:make' # Generate a new Artisan command
 
 # config
-alias a:confpub='php artisan config:publish'
+alias a:confpub='php artisan config:publish' # Publish Laravel config files
 
 # controller
-alias a:controller='php artisan make:controller'
+alias a:controller='php artisan make:controller' # Create a new controller
 
 # db
-alias a:seed='php artisan db:seed'
+alias a:seed='php artisan db:seed' # Seed the database
 
 # key
-alias a:key='php artisan key:generate'
+alias a:key='php artisan key:generate' # Generate the application key
 
 # migrate
-alias a:migrate='php artisan migrate'
-alias a:mig='a:migrate'
-alias a:miginstall='php artisan migrate:install'
-alias a:migmake='php artisan migrate:make'
-alias a:migcreate='php artisan migrate:create'
-alias a:migpublish='php artisan migrate:publish'
-alias a:migrefresh='php artisan migrate:refresh'
-alias a:migreset='php artisan migrate:reset'
-alias a:migrollback='php artisan migrate:rollback'
-alias a:rollback='a:migrollback'
+alias a:migrate='php artisan migrate' # Run database migrations
+alias a:mig='a:migrate' # Shortcut for running migrations
+alias a:miginstall='php artisan migrate:install' # Install the migration table
+alias a:migmake='php artisan migrate:make' # Create a migration file
+alias a:migcreate='php artisan migrate:create' # Create a migration file
+alias a:migpublish='php artisan migrate:publish' # Publish migration stubs
+alias a:migrefresh='php artisan migrate:refresh' # Refresh the database
+alias a:migreset='php artisan migrate:reset' # Reset the database migrations
+alias a:migrollback='php artisan migrate:rollback' # Roll back the last migration batch
+alias a:rollback='a:migrollback' # Alias for rolling back migrations
 
 
 # session
-alias a:stable='php artisan session:table'
+alias a:stable='php artisan session:table' # Create the session table
 
 
 # laravel ended ====================================================================
-alias d-start-phpmyadmin="docker run --name phpmyadmin -e PMA_HOST=172.17.0.1 -e UPLOAD_LIMIT=5120M -p 8081:80"
-alias d-start-phpmyadmin-background="docker run -d --name phpmyadmin -e PMA_HOST=172.17.0.1 -e UPLOAD_LIMIT=5120M -p 8081:80"
-alias d-remove="docker rm"
-alias d-stop="docker stop"
-alias phpmyadmin="d-remove phpmyadmin && d-start-phpmyadmin-background phpmyadmin"
-alias phpmyadmin-restart="docker stop phpmyadmin && d-remove phpmyadmin && d-start-phpmyadmin-background phpmyadmin"
+alias d-start-phpmyadmin="docker run --name phpmyadmin -e PMA_HOST=172.17.0.1 -e UPLOAD_LIMIT=5120M -p 8081:80" # Start phpMyAdmin in the foreground
+alias d-start-phpmyadmin-background="docker run -d --name phpmyadmin -e PMA_HOST=172.17.0.1 -e UPLOAD_LIMIT=5120M -p 8081:80" # Start phpMyAdmin in the background
+alias d-remove="docker rm" # Remove a Docker container
+alias d-stop="docker stop" # Stop a Docker container
+alias phpmyadmin="d-remove phpmyadmin && d-start-phpmyadmin-background phpmyadmin" # Start phpMyAdmin with a clean container
+alias phpmyadmin-restart="docker stop phpmyadmin && d-remove phpmyadmin && d-start-phpmyadmin-background phpmyadmin" # Restart phpMyAdmin
 
-alias pbcopy="xclip -sel clip"
+alias pbcopy="xclip -sel clip" # Copy text to the clipboard
 
 # folder size
-alias f-size="du -sh"
+alias f-size="du -sh" # Show the size of a folder
 
 # Package management aliases
-alias update='sudo apt update'     # Update package lists
-alias upgrade='sudo apt upgrade'   # Upgrade installed packages
-alias uupgrade='update && upgrade' # Update and upgrade installed packages
+alias apt-update='sudo apt update'     # Update package lists
+alias apt-upgrade='sudo apt upgrade'   # Upgrade installed packages
+alias apt-uupgrade='apt-update && apt-upgrade' # Update and upgrade installed packages
+alias apt-list-upgradable='apt list --upgradable 2>/dev/null' # List packages that can be upgraded
+alias apt-install-upgrade='sudo apt install --only-upgrade' # Install a single upgraded package
 
 # System control aliases
 alias reboot='sudo reboot'         # Reboot the system
 alias shutdown='sudo shutdown now' # Shutdown the system
 
 
-# update the every package using confirmation
+# Update packages one by one with confirmation
+# Interactively upgrade installed packages one at a time after confirming the action.
 upgrade_one_by_one() {
-    echo "Running apt update... \n"
-    sudo apt update
-    echo "completed apt update... \n"
+    echo "Running apt update..." # Refresh package index before checking upgrades
+    apt-update
+    echo "Completed apt update."
 
-    echo "Do you want to update all the packages (y/n)"
-    read option
-    if [[ "$option" == "y" || "$option" == "Y" ]]; then
-        echo "start updating one by one\n"
+    echo "Do you want to update all the packages? (y/n)" # Ask before starting the interactive upgrade flow
+    read -r option
 
-        for pkg in $(apt list --upgradable 2>/dev/null | awk -F/ 'NR>1 {print $1}'); do
-            echo "Update $pkg? (y/n)"
-            read ans
-            if [[ "$ans" == "y" || "$ans" == "Y" ]]; then
-                sudo apt install --only-upgrade "$pkg"
-            fi
-        done
-        echo "completed updating one by one\n"
+    if [[ "$option" != "y" && "$option" != "Y" ]]; then
+        return
     fi
+
+    echo "List of upgradable packages:" # Show what can be upgraded before prompting
+    packages=(${(f)"$(apt-list-upgradable | awk 'NR > 1 {print $1}')"}) # Collect package names into an array
+
+    if (( ${#packages[@]} == 0 )); then
+        echo "No upgradable packages found." # Handle the case where nothing can be upgraded
+        return
+    fi
+
+    print -l -- "$packages" # Print the package list for review
+    echo
+    echo "Start updating one by one" # Begin the interactive per-package loop
+
+    shuffled_packages=($(printf '%s\n' "${packages[@]}" | shuf)) # Randomize package order before prompting
+
+    for pkg in "${shuffled_packages[@]}"; do
+        echo "--------------------------------------------------------------------"
+        echo "Update $pkg or exit? (y/n/e)" # Prompt for each package: yes, no, or exit
+        read -r ans
+
+        case "$ans" in
+            [Yy])
+                apt-install-upgrade "$pkg" # Upgrade the selected package
+                ;;
+            [Ee])
+                break # Stop the loop early if the user chooses exit
+                ;;
+        esac
+    done
+
+    echo "Completed updating one by one"
 }
 
-alias aptupdate='upgrade_one_by_one'
-# update the every package using confirmation
+alias apt-update-packages='upgrade_one_by_one' # Shortcut for the interactive updater
+# Update packages one by one with confirmation
 
 # flamshot
 export QT_QPA_PLATFORM=xcb
